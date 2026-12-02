@@ -1,1 +1,354 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudySync | Smart Study Planner</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7ff;
+            color: #20243a;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #6554d9;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        .hero {
+            padding: 60px 7%;
+            text-align: center;
+            background: linear-gradient(135deg, #e8e4ff, #f7eaff);
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero span {
+            color: #6554d9;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: auto;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #6554d9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        section {
+            padding: 45px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #e5e5ef;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: #6554d9;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .task {
+            background: white;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .task.done {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #20243a;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">StudySync 📚</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#planner">Planner</a>
+            <a href="#notes">Notes</a>
+            <a href="#pyq">PYQs</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Study smarter, not <span>harder.</span></h1>
+
+        <p>
+            StudySync is your personal learning space.
+            Plan your study sessions, explore notes,
+            and prepare for exams with confidence.
+        </p>
+
+        <a href="#planner" class="btn">Start Studying</a>
+    </section>
+
+    <section>
+        <h2 class="section-title">What StudySync Offers</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>📅 Smart Planner</h3>
+                <p>Organize your daily study tasks and track your progress.</p>
+            </div>
+
+            <div class="card">
+                <h3>📖 Book Notes</h3>
+                <p>Find useful notes and learning resources in one place.</p>
+            </div>
+
+            <div class="card">
+                <h3>📝 PYQ Exchange</h3>
+                <p>Explore previous year questions for exam preparation.</p>
+            </div>
+
+            <div class="card">
+                <h3>🎯 Study Goals</h3>
+                <p>Set your goals and stay consistent with your studies.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="planner">
+        <h2 class="section-title">My Study Planner</h2>
+
+        <div class="card">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter your study task"
+            >
+
+            <button class="btn" onclick="addTask()">
+                Add Task
+            </button>
+
+            <div id="taskList"></div>
+        </div>
+    </section>
+
+    <section id="notes">
+        <h2 class="section-title">Book Notes</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Mathematics</h3>
+                <p>Calculus, matrices and important formulas.</p>
+            </div>
+
+            <div class="card">
+                <h3>Programming</h3>
+                <p>C programming concepts and basic coding notes.</p>
+            </div>
+
+            <div class="card">
+                <h3>Electronics</h3>
+                <p>Important concepts, circuits and diagrams.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pyq">
+        <h2 class="section-title">PYQ Exchange</h2>
+
+        <div class="card">
+            <h3>Previous Year Questions</h3>
+
+            <p>
+                Add your subject-wise previous year question
+                papers and study resources here.
+            </p>
+
+            <input
+                type="text"
+                id="subject"
+                placeholder="Enter subject name"
+            >
+
+            <input
+                type="text"
+                id="pyqLink"
+                placeholder="Paste resource link"
+            >
+
+            <button class="btn" onclick="addPYQ()">
+                Add Resource
+            </button>
+
+            <div id="pyqList"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 StudySync | Learn. Plan. Grow.</p>
+    </footer>
+
+    <script>
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let task = input.value.trim();
+
+            if (task === "") {
+                alert("Please enter a study task!");
+                return;
+            }
+
+            let taskDiv = document.createElement("div");
+            taskDiv.className = "task";
+
+            let taskText = document.createElement("span");
+            taskText.textContent = task;
+
+            taskText.onclick = function () {
+                taskDiv.classList.toggle("done");
+            };
+
+            let deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete";
+
+            deleteBtn.onclick = function () {
+                taskDiv.remove();
+            };
+
+            taskDiv.appendChild(taskText);
+            taskDiv.appendChild(deleteBtn);
+
+            document.getElementById("taskList")
+                .appendChild(taskDiv);
+
+            input.value = "";
+        }
+
+        function addPYQ() {
+            let subject = document.getElementById("subject").value.trim();
+            let link = document.getElementById("pyqLink").value.trim();
+
+            if (subject === "" || link === "") {
+                alert("Please enter subject and resource link!");
+                return;
+            }
+
+            let resource = document.createElement("div");
+            resource.className = "task";
+
+            let name = document.createElement("span");
+            name.textContent = subject;
+
+            let openLink = document.createElement("a");
+            openLink.href = link;
+            openLink.textContent = "Open Resource";
+            openLink.target = "_blank";
+            openLink.rel = "noopener noreferrer";
+
+            resource.appendChild(name);
+            resource.appendChild(openLink);
+
+            document.getElementById("pyqList")
+                .appendChild(resource);
+
+            document.getElementById("subject").value = "";
+            document.getElementById("pyqLink").value = "";
+        }
+    </script>
+
+</body>
+  </html>
+
